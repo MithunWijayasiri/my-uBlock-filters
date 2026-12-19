@@ -57,7 +57,7 @@ function validateFilterSyntax(filePath: string) {
   expect(lines[0]).toBe('[Adblock Plus 2.0]');
 
   const validProceduralOps =
-    /^:(has-text|upward|remove(-attr|-class)?|matches-css(-before|-after)?|xpath|watch-attr|min-text-length)$/;
+    /^:(has-text|upward|remove(-attr|-class)?|matches-css(-before|-after)?|xpath|watch-attr|min-text-length|matches-attr|matches-path|matches-media|style)$/;
 
   lines.forEach((line, i) => {
     const lineNum = i + 1;
@@ -97,7 +97,9 @@ function validateFilterSyntax(filePath: string) {
       expect(parens, `Line ${lineNum} unclosed parentheses`).toBe(0);
 
       // Verify procedural operators if present
-      const pseudoMatches = selector.match(/:[a-z-]+(?=\()/g);
+      // Declarations inside a trailing :style() hold CSS values (rgb(), calc()), not operators
+      const operatorScope = selector.replace(/:style\(.*\)$/, ':style()');
+      const pseudoMatches = operatorScope.match(/:[a-z-]+(?=\()/g);
       if (pseudoMatches) {
         for (const pseudo of pseudoMatches) {
           const isStandardCss = [
