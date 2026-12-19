@@ -17,7 +17,7 @@ Read the matching file before that step:
 ## Reproduce the element
 
 1. `navigate_page` to the URL.
-2. Element absent → site may serve a different DOM to the MCP browser's user agent. Read `navigator.userAgent` from the user's real browser and `emulate` it; do not hardcode versions. Still absent / captcha → `references/setup.md` bot-blocked fallbacks.
+2. Element absent → site may serve a different DOM to the MCP browser's user agent. Ask the user for their browser's UA (`navigator.userAgent` in its DevTools console) and `emulate` it; never invent or hardcode one. Still absent / captcha → `references/setup.md` bot-blocked fallbacks.
 3. Confirm presence by scanning snapshot/page text for its copy (e.g. "Download Chrome"), not just page load.
 4. Lazy/clip-gated → scroll into view. Shadow DOM / iframe → note the host; plain `querySelectorAll` won't cross them.
 
@@ -28,15 +28,17 @@ Visible element:
 2. Walk the ancestor chain, dump tag + every attribute per ancestor; stop at the element's own wrapper.
 3. Pick anchor per stability order in `references/verification.md`.
 
-Ad opening a new window on click: no element to capture. Click as the user would, list pages (`list_pages`), record the opened URL's domain, and check for a transparent full-page overlay. Technique → `references/techniques.md`.
+Ad opening a new window on click: no element to capture. Click as the user would, list pages (`list_pages`), record which tab lands on the ad domain (new tab = popup, original tab = popunder), and check for a transparent full-page overlay. Technique → `references/techniques.md`.
 
 Rule: specific > broad. Selector must be unable to hide unrelated site UI.
 
 ## Build and verify
 
-Technique, syntax, and live verification are in the references. Unverified filter is not a deliverable.
+Technique, syntax, and live verification are in the references. Unverified filter is not a deliverable, except as a labeled draft per `references/setup.md` Unverified drafts.
 
 ## Add to filter list (when asked)
+
+Verified filters only, or drafts the user confirmed in their uBO.
 
 1. Duplicate check first: `rg -n "<host>" filters-PC.txt filters-Mobile.txt`. Extend or fix an existing rule instead of adding an overlapping one.
 2. Desktop → `filters-PC.txt`, mobile → `filters-Mobile.txt`, under the `! === Site ===` section, matching comment style.

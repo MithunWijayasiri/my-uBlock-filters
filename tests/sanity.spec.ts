@@ -97,7 +97,9 @@ function validateFilterSyntax(filePath: string) {
       expect(parens, `Line ${lineNum} unclosed parentheses`).toBe(0);
 
       // Verify procedural operators if present
-      const pseudoMatches = selector.match(/:[a-z-]+(?=\()/g);
+      // Declarations inside a trailing :style() hold CSS values (rgb(), calc()), not operators
+      const operatorScope = selector.replace(/:style\(.*\)$/, ':style()');
+      const pseudoMatches = operatorScope.match(/:[a-z-]+(?=\()/g);
       if (pseudoMatches) {
         for (const pseudo of pseudoMatches) {
           const isStandardCss = [
