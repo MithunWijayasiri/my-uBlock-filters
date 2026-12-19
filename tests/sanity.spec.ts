@@ -57,7 +57,7 @@ function validateFilterSyntax(filePath: string) {
   expect(lines[0]).toBe('[Adblock Plus 2.0]');
 
   const validProceduralOps =
-    /^:(has-text|upward|remove(-attr|-class)?|matches-css(-before|-after)?|xpath|watch-attr|min-text-length)$/;
+    /^:(has-text|upward|remove(-attr|-class)?|matches-css(-before|-after)?|xpath|watch-attr|min-text-length|matches-attr|matches-path|matches-media|style)$/;
 
   lines.forEach((line, i) => {
     const lineNum = i + 1;

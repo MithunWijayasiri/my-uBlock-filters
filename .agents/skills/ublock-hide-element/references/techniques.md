@@ -10,5 +10,13 @@ Default: cosmetic `##`. Reach for the next only when cosmetic can't fix the caus
 | Attr strip | `host##selector:remove-attr(onclick)` | Attribute removable in full. `:remove-attr(class)` deletes ALL classes → breaks shared elements; use `:remove-class()` for class toggles. Watch the attribute the site changes (`:watch-attr(class)` / `:watch-attr(style)`). |
 | Scriptlet | `host##+js(set-cookie, modalDismissed, 1)` or `host##+js(set-session-storage-item, key, 1)` | Popup reappears after reload/dismiss (storage-backed). See Resources Library for the catalog. Do not pile on more CSS for a storage-backed banner. |
 | Network | `\|\|host/path$script,3p` + `domain=` narrowing | Only when a request/script rebuilds the element and cosmetic can't safely stop it. Keep tokenizable and narrowed (`1p`/`3p`/`script` etc.); avoid multi-wildcard regex noise. |
+| Popup window | `\|\|ad.example^$popup` | Click opens a new window/tab. Click as the user would, read the opened URL's domain (uBO logger rows typed `popup`/`document`, or `list_pages`). Ad domains rotate → prefer `nowoif` when they do. |
+| window.open defuser | `host##+js(nowoif)` | Page calls `window.open` itself. Stops it at the source. |
+| Click listener removal | `host##+js(aeld, click)` | Last resort: can break the site's own buttons. Re-test page controls. |
+| Click-catching overlay | `host##selector` | Transparent full-page `div`/`a` with huge `z-index` swallows the first click and opens the ad. Hide it (Element Picker); see Default row. |
+
+"Popup" above = new-window ads. Modal dialogs/banners → hide, remove, class-strip, or scriptlet rows.
+
+Popup rules are an exception to cosmetic-first: cosmetic filters cannot stop a new window. Verify by resetting site state, clicking as the user would, and confirming no new page opens (`list_pages`) and the page still works.
 
 No network rules by default — add narrowly scoped XHR/script rules only when a request or injected script rebuilds the DOM and cosmetic filters can't safely stop the overlay. Verify a network rule against the target request (reset site state, apply rule, confirm the request is blocked), not merely the popup's absence.
