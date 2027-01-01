@@ -4,7 +4,7 @@ export default defineConfig({
   expect: {
     timeout: 15000,
   },
-  testDir: './tests',
+  testDir: '.',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

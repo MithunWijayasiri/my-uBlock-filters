@@ -7,21 +7,21 @@ This repository contains my personal custom filter lists for uBlock Origin.
 ### PC Filters
 General filters optimized for desktop browsing (e.g. uBlock Origin, Brave Shields).
 
-[Subscribe](https://subscribe.adblockplus.org/?location=https://raw.githubusercontent.com/MithunWijayasiri/my-uBlock-filters/main/filters-PC.txt&title=Custom%20Filters%20by%20MithunWijayasiri%20(PC)) | [View Source](filters-PC.txt)
+[Subscribe](https://subscribe.adblockplus.org/?location=https://raw.githubusercontent.com/MithunWijayasiri/my-uBlock-filters/main/filters/pc.txt&title=Custom%20Filters%20by%20MithunWijayasiri%20(PC)) | [View Source](filters/pc.txt)
 
 URL:
 ```
-https://raw.githubusercontent.com/MithunWijayasiri/my-uBlock-filters/main/filters-PC.txt
+https://raw.githubusercontent.com/MithunWijayasiri/my-uBlock-filters/main/filters/pc.txt
 ```
 
 ### Mobile Filters
 Filters optimized for mobile browsers (e.g. Edge with uBo, Firefox Mobile with uBO, Brave Shields).
 
-[Subscribe](https://subscribe.adblockplus.org/?location=https://raw.githubusercontent.com/MithunWijayasiri/my-uBlock-filters/main/filters-Mobile.txt&title=Custom%20Filters%20by%20MithunWijayasiri%20(Mobile)) | [View Source](filters-Mobile.txt)
+[Subscribe](https://subscribe.adblockplus.org/?location=https://raw.githubusercontent.com/MithunWijayasiri/my-uBlock-filters/main/filters/mobile.txt&title=Custom%20Filters%20by%20MithunWijayasiri%20(Mobile)) | [View Source](filters/mobile.txt)
 
 URL:
 ```
-https://raw.githubusercontent.com/MithunWijayasiri/my-uBlock-filters/main/filters-Mobile.txt
+https://raw.githubusercontent.com/MithunWijayasiri/my-uBlock-filters/main/filters/mobile.txt
 ```
 
 ## How to use

@@ -46,8 +46,8 @@ function parseCosmeticFilters(
     .join('\n');
 }
 
-const PC_FILTERS_PATH = path.join(__dirname, '../filters-PC.txt');
-const MOBILE_FILTERS_PATH = path.join(__dirname, '../filters-Mobile.txt');
+const PC_FILTERS_PATH = path.join(__dirname, '../filters/pc.txt');
+const MOBILE_FILTERS_PATH = path.join(__dirname, '../filters/mobile.txt');
 
 function validateFilterSyntax(filePath: string) {
   const content = fs.readFileSync(filePath, 'utf-8');
@@ -127,16 +127,16 @@ function validateFilterSyntax(filePath: string) {
 }
 
 test.describe('Filter Syntax & Structural Integrity', () => {
-  test('SYNTAX_TEST01: filters-PC.txt has valid header and rule syntax', () => {
+  test('SYNTAX_TEST01: filters/pc.txt has valid header and rule syntax', () => {
     validateFilterSyntax(PC_FILTERS_PATH);
   });
 
-  test('SYNTAX_TEST02: filters-Mobile.txt has valid header and rule syntax', () => {
+  test('SYNTAX_TEST02: filters/mobile.txt has valid header and rule syntax', () => {
     validateFilterSyntax(MOBILE_FILTERS_PATH);
   });
 });
 
-test.describe('filters-PC.txt YouTube Desktop Sanity Tests', () => {
+test.describe('filters/pc.txt YouTube Desktop Sanity Tests', () => {
   let customCss: string;
 
   test.beforeAll(() => {
@@ -239,7 +239,7 @@ test.describe('filters-PC.txt YouTube Desktop Sanity Tests', () => {
   });
 });
 
-test.describe('filters-PC.txt Google Desktop Sanity Tests', () => {
+test.describe('filters/pc.txt Google Desktop Sanity Tests', () => {
   let googleCss: string;
 
   test.beforeAll(() => {
@@ -324,7 +324,7 @@ test.describe('filters-PC.txt Google Desktop Sanity Tests', () => {
 
     expect(
       trendingRule,
-      'Trending searches filter rule must exist in filters-PC.txt',
+      'Trending searches filter rule must exist in filters/pc.txt',
     ).toBeDefined();
     if (!trendingRule) return;
 
@@ -353,7 +353,7 @@ test.describe('filters-PC.txt Google Desktop Sanity Tests', () => {
   });
 });
 
-test.describe('filters-Mobile.txt Google Mobile Sanity Tests', () => {
+test.describe('filters/mobile.txt Google Mobile Sanity Tests', () => {
   test('M_GOOG_TEST01: Trending searches header and list are hidden in mobile search dropdown', async ({
     page,
   }) => {
@@ -385,7 +385,7 @@ test.describe('filters-Mobile.txt Google Mobile Sanity Tests', () => {
 
     expect(
       trendingRule,
-      'Trending searches filter rule must exist in filters-Mobile.txt',
+      'Trending searches filter rule must exist in filters/mobile.txt',
     ).toBeDefined();
     if (!trendingRule) return;
 
@@ -414,7 +414,7 @@ test.describe('filters-Mobile.txt Google Mobile Sanity Tests', () => {
   });
 });
 
-test.describe('filters-Mobile.txt YouTube Mobile Sanity Tests', () => {
+test.describe('filters/mobile.txt YouTube Mobile Sanity Tests', () => {
   let mobileCss: string;
 
   test.beforeAll(() => {

@@ -1,5 +1,5 @@
 [Adblock Plus 2.0]
-! Title: Custom Filters by Mithun
+! Title: Custom Filters by Mithun Wijayasiri
 ! Description: Personal rules for uBlock Origin, and Brave Shields (Mobile).
 ! Version: 202610250909
 ! Last modified: 2026-10-25T09:09:05Z
