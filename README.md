@@ -4,6 +4,9 @@ This repository contains my personal custom filter lists for uBlock Origin.
 
 ## Lists available
 
+> [!IMPORTANT]
+> The lists moved to `filters/`. If you subscribed to `filters-PC.txt` or `filters-Mobile.txt`, remove that subscription and add the new one below, or you will stop getting updates.
+
 ### PC Filters
 General filters optimized for desktop browsing (e.g. uBlock Origin, Brave Shields).
 

@@ -38,7 +38,7 @@ gh workflow run deploy.yml --ref main -f force=true
 - Header (mobile Description says `(Mobile)`):
   ```adblock
   [Adblock Plus 2.0]
-  ! Title: Custom Filters by Mithun
+  ! Title: Custom Filters by Mithun Wijayasiri
   ! Description: Personal rules for uBlock Origin, and Brave Shields (Desktop).
   ! Version: YYYYMMDDHHMM
   ! Last modified: YYYY-MM-DDTHH:MM:SSZ
