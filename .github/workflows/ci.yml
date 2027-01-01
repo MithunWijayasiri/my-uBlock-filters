@@ -80,7 +80,7 @@ jobs:
         run: pnpm exec playwright install chromium
 
       - name: Run Playwright tests
-        run: pnpm exec playwright test --project=chromium --reporter=github,html
+        run: pnpm run test --project=chromium --reporter=github,html
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}

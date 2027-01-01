@@ -36,7 +36,7 @@ jobs:
           if [ "$BRANCH" = "main" ]; then
             echo "Releasing main"
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
-          elif git diff --quiet origin/main HEAD -- filters-PC.txt filters-Mobile.txt; then
+          elif git diff --quiet origin/main HEAD -- filters/pc.txt filters/mobile.txt; then
             echo "No changes detected in filter files"
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           else
@@ -92,7 +92,7 @@ jobs:
         if: steps.cache-pw.outputs.cache-hit != 'true'
         run: pnpm exec playwright install chromium
       - name: Run Playwright tests
-        run: pnpm exec playwright test --project=chromium --reporter=github,html
+        run: pnpm run test --project=chromium --reporter=github,html
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
@@ -135,7 +135,7 @@ jobs:
           NEW_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 
           # Loop through both filter files
-          for file in filters-PC.txt filters-Mobile.txt; do
+          for file in filters/pc.txt filters/mobile.txt; do
             if [ -f "$file" ]; then
               sed -i "s/^! Version:.*/! Version: $NEW_VERSION/" "$file"
               sed -i "s/^! Last modified:.*/! Last modified: $NEW_DATE/" "$file"
@@ -145,7 +145,7 @@ jobs:
 
       - name: Commit and Push to Production
         run: |
-          git add filters-PC.txt filters-Mobile.txt
+          git add filters/pc.txt filters/mobile.txt
           if ! git diff --cached --quiet; then
             git commit -m "Release: Update version headers to $(date -u +'%Y%m%d%H%M')"
           else

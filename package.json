@@ -6,7 +6,7 @@
   "scripts": {
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "test": "playwright test"
+    "test": "playwright test -c tests/playwright.config.ts"
   },
   "keywords": [],
   "author": "",

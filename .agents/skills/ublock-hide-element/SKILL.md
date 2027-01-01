@@ -40,8 +40,8 @@ Technique, syntax, and live verification are in the references. Unverified filte
 
 Verified filters only, or drafts the user confirmed in their uBO.
 
-1. Duplicate check first: `rg -n "<host>" filters-PC.txt filters-Mobile.txt`. Extend or fix an existing rule instead of adding an overlapping one.
-2. Desktop → `filters-PC.txt`, mobile → `filters-Mobile.txt`, under the `! === Site ===` section, matching comment style.
+1. Duplicate check first: `rg -n "<host>" filters/pc.txt filters/mobile.txt`. Extend or fix an existing rule instead of adding an overlapping one.
+2. Desktop → `filters/pc.txt`, mobile → `filters/mobile.txt`, under the `! === Site ===` section, matching comment style.
 3. One filter line per confirmed anchor; fallback variant only as a commented-out line.
 4. Plain-CSS rule → add a mocked-DOM test in `tests/sanity.spec.ts` (see `references/verification.md` Repo check).
 
